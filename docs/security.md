@@ -73,8 +73,9 @@ On a private repository the upload needs two things this workflow does not give 
 code scanning enabled on the repository, and the `actions: read` permission, which
 GitHub requires for SARIF uploads from private repositories ("Uploading a SARIF file
 to GitHub", GitHub Docs). The workflow does not request `actions: read`: a called
-workflow cannot hold more than its caller grants, so requesting it would make every
-caller that does not grant it fail. A private caller therefore passes
+workflow's token permissions "can be only downgraded (not elevated)" from what its
+caller grants ("Reusing workflow configurations", GitHub Docs), so requesting it here
+would not give it to a caller that does not grant it. A private caller therefore passes
 `upload-sarif: false`: the upload is skipped, and the Trivy scan still fails the
 build on the configured severities.
 
