@@ -69,17 +69,25 @@ security:
 (`github/codeql-action/upload-sarif`) even when the scan finds nothing. This
 keeps the Security tab populated with up-to-date results.
 
-The upload needs code scanning enabled on the calling repository. On a private
-repository without it, the upload step fails ("Resource not accessible by
-integration") and the code-scanning API answers "Code scanning is not enabled
-for this repository". Such a caller passes `upload-sarif: false`: the upload is
-skipped, and the Trivy scan still fails the build on the configured severities.
+On a private repository the upload needs two things this workflow does not give it:
+code scanning enabled on the repository, and the `actions: read` permission, which
+GitHub requires for SARIF uploads from private repositories ("Uploading a SARIF file
+to GitHub", GitHub Docs). The workflow does not request `actions: read`: a called
+workflow cannot hold more than its caller grants, so requesting it would make every
+caller that does not grant it fail. A private caller therefore passes
+`upload-sarif: false`: the upload is skipped, and the Trivy scan still fails the
+build on the configured severities.
+
+Observed on a private repository without code scanning: the upload step fails with
+"Resource not accessible by integration" (on the workflow-run endpoint, which needs
+`actions: read`), and the code-scanning API answers "Code scanning is not enabled
+for this repository".
 
 ```yaml
 security:
   uses: your-username/ci-workflows/.github/workflows/security-scan.yml@v1
   with:
-    upload-sarif: false  # code scanning not enabled on this repository
+    upload-sarif: false  # private repository: no actions: read, no code scanning
 ```
 
 **`ignore-unfixed: true`**: The workflow ignores vulnerabilities that have no
@@ -111,6 +119,9 @@ caller file.
 The `security-scan.yml` workflow requests the minimum permissions:
 - `contents: read` — to checkout the code
 - `security-events: write` — to upload SARIF results to the Security tab
+
+It does not request `actions: read`, which GitHub requires for SARIF uploads from
+private repositories: a private caller sets `upload-sarif: false` (see above).
 
 The Security tab is only visible to repository admins and collaborators with
 "Security" permission. SARIF results are not public even on public repositories.

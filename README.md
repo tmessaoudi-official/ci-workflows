@@ -119,6 +119,7 @@ with:
   scan-path: '.'
   trivy-severity: 'CRITICAL,HIGH'
   fail-on-secrets: true
+  upload-sarif: true  # false on a private repository (docs/security.md)
 ```
 
 ---
