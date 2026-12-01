@@ -1,12 +1,25 @@
+# Dependabot policy: version updates once a month, grouped per ecosystem (minor and patch together, majors apart);
+# security updates grouped per ecosystem, raised as soon as an advisory lands.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    open-pull-requests-limit: 5
     ignore:
       # gradle/actions v6 moved its caching into a proprietary component: upgrading accepts
       # Gradle's Terms of Use on behalf of every caller. Stay on the MIT-licensed v5 until a
       # maintainer decides otherwise (README "Pinned actions").
       - dependency-name: "gradle/actions*"
         update-types: ["version-update:semver-major"]
+    groups:
+      github-actions-minor-patch:
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
+      github-actions-major:
+        update-types: ["major"]
+        patterns: ["*"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
