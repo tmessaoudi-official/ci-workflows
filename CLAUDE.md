@@ -105,6 +105,7 @@ Set `permissions:` at the job level with the minimum required:
 |--------------------------|--------------------------------------------|
 | Checkout (public repo)   | `contents: read`                           |
 | Upload SARIF             | `security-events: write`                   |
+| Upload SARIF (private)   | + `actions: read`, `contents: read`        |
 | Push to GHCR             | `packages: write` + `contents: read`       |
 | Upload artifact          | No special permission needed               |
 
