@@ -65,9 +65,22 @@ security:
     trivy-severity: 'CRITICAL'  # Only fail on critical
 ```
 
-**SARIF upload**: Results are always uploaded to the GitHub Security tab
+**SARIF upload**: By default, results are uploaded to the GitHub Security tab
 (`github/codeql-action/upload-sarif`) even when the scan finds nothing. This
 keeps the Security tab populated with up-to-date results.
+
+The upload needs code scanning enabled on the calling repository. On a private
+repository without it, the upload step fails ("Resource not accessible by
+integration") and the code-scanning API answers "Code scanning is not enabled
+for this repository". Such a caller passes `upload-sarif: false`: the upload is
+skipped, and the Trivy scan still fails the build on the configured severities.
+
+```yaml
+security:
+  uses: your-username/ci-workflows/.github/workflows/security-scan.yml@v1
+  with:
+    upload-sarif: false  # code scanning not enabled on this repository
+```
 
 **`ignore-unfixed: true`**: The workflow ignores vulnerabilities that have no
 available fix. This reduces noise from dependencies that haven't released a patch yet.

@@ -127,6 +127,7 @@ None — `nestjs-dist` artifact is uploaded directly.
 | `scan-path` | string | `'.'` | Path to scan |
 | `trivy-severity` | string | `'CRITICAL,HIGH'` | Severity levels that cause build failure |
 | `fail-on-secrets` | boolean | `true` | Whether to fail when Gitleaks finds secrets |
+| `upload-sarif` | boolean | `true` | Whether to upload the Trivy SARIF results to the Security tab; `false` skips the upload only, the scan still fails the build |
 
 ### Secrets
 
@@ -134,4 +135,4 @@ None declared — `GITHUB_TOKEN` is accessed implicitly via the built-in secret.
 
 ### Outputs
 
-None — SARIF results are uploaded to the GitHub Security tab directly.
+None — SARIF results are uploaded to the GitHub Security tab directly (unless `upload-sarif: false`).

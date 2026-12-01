@@ -15,6 +15,10 @@ on:
         description: 'Whether to fail the build when secrets are detected'
         type: boolean
         default: true
+      upload-sarif:
+        description: 'Upload the Trivy SARIF to the Security tab (false where code scanning is not enabled)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -61,7 +65,7 @@ jobs:
 
       - name: Upload Trivy SARIF results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-        if: always()  # Upload even when Trivy finds vulnerabilities (so results are visible)
+        if: always() && inputs.upload-sarif  # Upload even when Trivy finds vulnerabilities (so results are visible)
         with:
           sarif_file: trivy-results.sarif
           category: trivy-filesystem

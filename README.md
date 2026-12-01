@@ -155,7 +155,8 @@ passwords, tokens, private keys. It catches secrets that were deleted in a later
 but are still accessible in git history.
 
 **Trivy** scans all lockfiles (composer.lock, package-lock.json, pom.xml, *.gradle.kts)
-for known CVEs. Results appear in your repository's GitHub Security tab via SARIF upload,
+for known CVEs. Results appear in your repository's GitHub Security tab via SARIF upload (skip it with
+`upload-sarif: false` where code scanning is not enabled),
 giving you a dashboard of vulnerabilities across all branches.
 
 Details on both tools, configuration, and remediation: [docs/security.md](docs/security.md)
